@@ -12,4 +12,5 @@ urlpatterns = [
     path('api/v1/auth/', include('apps.accounts.urls')),
     path('api/v1/candidate/', include('apps.accounts.candidate_urls')),
     path('api/v1/', include(skills_router.urls)),
+    path('api/v1/', include('apps.assessments.urls')),
 ]
