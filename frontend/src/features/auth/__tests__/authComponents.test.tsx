@@ -145,7 +145,7 @@ describe('Auth components', () => {
     );
 
     expect(screen.getByText('Unauthorized View')).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: 'Log out' }));
+    await user.click(screen.getAllByRole('button', { name: 'Log out' })[0]);
     await waitFor(() => expect(logoutMock).toHaveBeenCalledTimes(1));
   });
 });

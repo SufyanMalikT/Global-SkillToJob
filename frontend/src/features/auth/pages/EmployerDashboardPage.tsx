@@ -1,35 +1,43 @@
 import { Link } from 'react-router-dom';
+import { Badge } from '../../../components/ui/Badge';
+import { Card } from '../../../components/ui/Card';
 import { useAuth } from '../useAuth';
 
 export function EmployerDashboardPage() {
   const { user } = useAuth();
 
   return (
-    <section className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <p className="text-xs font-semibold tracking-wider text-blue-700 uppercase">
-          Employer Workspace (M2 Placeholder)
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs tracking-widest text-accent-teal uppercase">
+            Employer Workspace
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary">
+            Welcome, {user?.first_name} {user?.last_name}
+          </h1>
+        </div>
+        <Badge variant="planned">Discovery Placeholder</Badge>
+      </div>
+
+      <Card className="p-6">
+        <p className="text-sm leading-relaxed text-ink-secondary">
+          Authenticated as <span className="font-semibold text-ink-primary">{user?.email}</span>{' '}
+          with role <span className="font-semibold text-ink-primary">{user?.role}</span>.
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900">
-          Welcome, {user?.first_name} {user?.last_name}
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Authenticated as <span className="font-medium text-slate-900">{user?.email}</span> with
-          role <span className="font-semibold text-slate-900">{user?.role}</span>.
-        </p>
-        <p className="mt-4 text-sm text-slate-600">
-          Employer talent discovery and opportunity management will be implemented in later
-          milestones.
+        <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+          Employer talent discovery, verified Skill Passport inspection, and opportunity matching
+          will be implemented in upcoming milestones.
         </p>
         <div className="mt-5">
           <Link
             to="/profile"
-            className="inline-flex rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="inline-flex rounded-[var(--radius-control)] bg-accent-primary px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-accent-bright"
           >
-            View profile
+            View account
           </Link>
         </div>
-      </div>
-    </section>
+      </Card>
+    </div>
   );
 }

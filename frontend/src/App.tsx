@@ -10,34 +10,18 @@ import { LoginPage } from './features/auth/pages/LoginPage';
 import { ProfilePage } from './features/auth/pages/ProfilePage';
 import { RegisterPage } from './features/auth/pages/RegisterPage';
 import { UnauthorizedPage } from './features/auth/pages/UnauthorizedPage';
-import { getDashboardPathForRole } from './features/auth/roleRoutes';
-import { useAuth } from './features/auth/useAuth';
+import { AdminAssessmentsPage } from './features/assessments/pages/AdminAssessmentsPage';
+import { AssessmentAttemptPage } from './features/assessments/pages/AssessmentAttemptPage';
+import { AssessmentDetailPage } from './features/assessments/pages/AssessmentDetailPage';
+import { AssessmentDiscoveryPage } from './features/assessments/pages/AssessmentDiscoveryPage';
+import { CandidateProfilePage } from './features/candidate/pages/CandidateProfilePage';
+import { HomePage } from './features/landing/pages/HomePage';
 import { AppLayout } from './layouts/AppLayout';
-
-function RootRedirect() {
-  const { user, isAuthenticated, isLoading } = useAuth();
-
-  if (isLoading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-        <p className="text-sm font-medium text-slate-600" role="status">
-          Loading...
-        </p>
-      </div>
-    );
-  }
-
-  if (isAuthenticated && user) {
-    return <Navigate to={getDashboardPathForRole(user.role)} replace />;
-  }
-
-  return <Navigate to="/login" replace />;
-}
 
 export function AppRoutes() {
   return (
     <Routes>
-      <Route path="/" element={<RootRedirect />} />
+      <Route path="/" element={<HomePage />} />
 
       <Route element={<GuestOnlyRoute />}>
         <Route path="/login" element={<LoginPage />} />
@@ -51,6 +35,11 @@ export function AppRoutes() {
 
           <Route element={<RoleRoute allowedRoles={['CANDIDATE']} />}>
             <Route path="/candidate/dashboard" element={<CandidateDashboardPage />} />
+            <Route path="/candidate/profile" element={<CandidateProfilePage />} />
+            <Route path="/assessments" element={<AssessmentDiscoveryPage />} />
+            <Route path="/assessments/:id" element={<AssessmentDetailPage />} />
+            <Route path="/assessments/:id/attempt" element={<AssessmentAttemptPage />} />
+            <Route path="/assessments/:id/attempt/:attemptId" element={<AssessmentAttemptPage />} />
           </Route>
 
           <Route element={<RoleRoute allowedRoles={['EMPLOYER']} />}>
@@ -59,11 +48,12 @@ export function AppRoutes() {
 
           <Route element={<RoleRoute allowedRoles={['ADMIN']} />}>
             <Route path="/admin/dashboard" element={<AdminDashboardPage />} />
+            <Route path="/admin/assessments" element={<AdminAssessmentsPage />} />
           </Route>
         </Route>
       </Route>
 
-      <Route path="*" element={<RootRedirect />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

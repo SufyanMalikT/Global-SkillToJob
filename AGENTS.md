@@ -135,6 +135,19 @@ SkillToJob/
 
 ---
 
+## 5A. Visual Design System & UI Standards (Permanent — M4+)
+
+All future milestones (M5 onward) **must** adhere to the Global Skill-To-Job OS design system established in M4:
+
+- **Follow Design Tokens:** Use the Tailwind v4 `@theme` tokens and CSS variables in `frontend/src/index.css` (`bg-canvas`, `bg-subtle`, `bg-surface`, `bg-elevated`, `text-ink-primary`, `text-ink-secondary`, `text-ink-muted`, `accent-primary`, `accent-bright`, `accent-teal`, `border-line-subtle`, `border-line-strong`, and semantic `status-*` tokens). Never introduce off-palette light-mode backgrounds, arbitrary hex colors, or clashing color schemes.
+- **Reuse Existing UI Components:** Inspect `frontend/src/components/ui/` (`Button`, `Badge`, `Card`, `Skeleton`, `formStyles`), `frontend/src/components/common/` (`BrandLogo`, `SectionHeader`), and `frontend/src/layouts/AppLayout.tsx` before creating new primitives. Extend existing components with variants rather than duplicating markup.
+- **Typography & Hierarchy:** Maintain `Plus Jakarta Sans` (`font-sans`) for display/body copy and `JetBrains Mono` (`font-mono`) for technical labels, IDs, and step/tier eyebrows. Preserve consistent heading scales, spacing rhythm, and hairline borders.
+- **Public & Authenticated Design Unity:** Public pages (`HomePage`, `PublicNavbar`), authentication pages (`LoginPage`, `RegisterPage`), and authenticated workspaces (`AppLayout` sidebar/drawer shell) share the same deep-midnight navy and cyan/teal visual identity.
+- **Responsive & Accessibility Standards:** Verify desktop, tablet, and mobile layouts with zero horizontal overflow (`overflow-x: clip`), visible `:focus-visible` rings, semantic landmarks (`<header>`, `<nav>`, `<main>`, `aria-current="page"`), accessible form labels/error announcements, and strict adherence to `prefers-reduced-motion`.
+- **Verification Integrity:** Keep self-reported (`status-self-reported`), evidence-backed (`sky`), and formally verified (`status-verified`) badges visually distinct. Never apply verified styling to unverified user input.
+
+---
+
 ## 6. Naming Conventions
 
 - **Python / Django:**

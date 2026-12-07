@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { Button } from '../../../components/ui/Button';
+import { inputClassName, labelClassName } from '../../../components/ui/formStyles';
 import { AuthApiError } from '../authApi';
 import type { LoginPayload } from '../types';
 import { validateLoginForm, type LoginFormValues, type ValidationErrors } from '../validation';
@@ -59,14 +61,14 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-status-danger/35 bg-status-danger/10 px-4 py-3 text-sm text-rose-200"
         >
           {serverError}
         </div>
       )}
 
       <div>
-        <label htmlFor="login-email" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="login-email" className={labelClassName}>
           Email address
         </label>
         <input
@@ -80,10 +82,10 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           onChange={(e) => handleChange('email', e.target.value)}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'login-email-error' : undefined}
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          className={`mt-1.5 ${inputClassName}`}
         />
         {errors.email && (
-          <p id="login-email-error" className="mt-1.5 text-xs font-medium text-red-600">
+          <p id="login-email-error" className="mt-1.5 text-xs font-medium text-rose-300">
             {errors.email}
           </p>
         )}
@@ -91,14 +93,14 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
 
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="login-password" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="login-password" className={labelClassName}>
             Password
           </label>
           <button
             type="button"
             aria-pressed={showPassword}
             onClick={() => setShowPassword((prev) => !prev)}
-            className="text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="text-xs font-medium text-accent-bright hover:text-ink-primary"
           >
             {showPassword ? 'Hide password' : 'Show password'}
           </button>
@@ -113,22 +115,18 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
           onChange={(e) => handleChange('password', e.target.value)}
           aria-invalid={Boolean(errors.password)}
           aria-describedby={errors.password ? 'login-password-error' : undefined}
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          className={`mt-1.5 ${inputClassName}`}
         />
         {errors.password && (
-          <p id="login-password-error" className="mt-1.5 text-xs font-medium text-red-600">
+          <p id="login-password-error" className="mt-1.5 text-xs font-medium text-rose-300">
             {errors.password}
           </p>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? 'Signing in...' : 'Sign in'}
-      </button>
+      </Button>
     </form>
   );
 }

@@ -210,6 +210,10 @@ export async function authenticatedRequest<T>(
     throw await parseErrorResponse(response);
   }
 
+  if (response.status === 204) {
+    return null as T;
+  }
+
   return (await response.json()) as T;
 }
 

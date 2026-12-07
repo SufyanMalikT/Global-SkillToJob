@@ -1,4 +1,8 @@
 import { useState, type FormEvent } from 'react';
+import { Badge } from '../../../components/ui/Badge';
+import { Button } from '../../../components/ui/Button';
+import { Card } from '../../../components/ui/Card';
+import { inputClassName, labelClassName } from '../../../components/ui/formStyles';
 import { AuthApiError } from '../authApi';
 import { useAuth } from '../useAuth';
 import { validateProfileForm, type ProfileFormValues, type ValidationErrors } from '../validation';
@@ -50,28 +54,33 @@ export function ProfilePage() {
 
   return (
     <section className="mx-auto max-w-2xl space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <h1 className="text-2xl font-bold text-slate-900">Your Profile</h1>
-        <p className="mt-1 text-sm text-slate-600">
+      <div>
+        <p className="font-mono text-xs tracking-widest text-accent-bright uppercase">Account</p>
+        <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary">Your Profile</h1>
+        <p className="mt-1 text-sm text-ink-secondary">
           Account details retrieved from the backend authentication service.
         </p>
+      </div>
 
-        <dl className="mt-6 grid grid-cols-1 gap-4 rounded-lg bg-slate-50 p-4 sm:grid-cols-2">
+      <Card className="p-6">
+        <dl className="grid grid-cols-1 gap-4 rounded-xl border border-line-subtle bg-canvas/70 p-4 sm:grid-cols-2">
           <div>
-            <dt className="text-xs font-medium text-slate-500 uppercase">Email</dt>
-            <dd className="mt-1 text-sm font-semibold text-slate-900">{user.email}</dd>
+            <dt className="font-mono text-[11px] text-ink-muted uppercase">Email</dt>
+            <dd className="mt-1 text-sm font-semibold text-ink-primary">{user.email}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-500 uppercase">Role</dt>
-            <dd className="mt-1 text-sm font-semibold text-slate-900">{user.role}</dd>
+            <dt className="font-mono text-[11px] text-ink-muted uppercase">Role</dt>
+            <dd className="mt-1">
+              <Badge variant="accent">{user.role}</Badge>
+            </dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-500 uppercase">User ID</dt>
-            <dd className="mt-1 font-mono text-xs text-slate-700">{user.id}</dd>
+            <dt className="font-mono text-[11px] text-ink-muted uppercase">User ID</dt>
+            <dd className="mt-1 truncate font-mono text-xs text-ink-secondary">{user.id}</dd>
           </div>
           <div>
-            <dt className="text-xs font-medium text-slate-500 uppercase">Joined</dt>
-            <dd className="mt-1 text-sm text-slate-700">
+            <dt className="font-mono text-[11px] text-ink-muted uppercase">Joined</dt>
+            <dd className="mt-1 text-sm text-ink-secondary">
               {new Date(user.date_joined).toLocaleDateString()}
             </dd>
           </div>
@@ -81,7 +90,7 @@ export function ProfilePage() {
           {serverError && (
             <div
               role="alert"
-              className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+              className="rounded-lg border border-status-danger/35 bg-status-danger/10 px-4 py-3 text-sm text-rose-200"
             >
               {serverError}
             </div>
@@ -90,7 +99,7 @@ export function ProfilePage() {
           {successMessage && (
             <div
               role="status"
-              className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700"
+              className="rounded-lg border border-status-verified/35 bg-status-verified/10 px-4 py-3 text-sm text-emerald-200"
             >
               {successMessage}
             </div>
@@ -98,10 +107,7 @@ export function ProfilePage() {
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label
-                htmlFor="profile-first-name"
-                className="block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="profile-first-name" className={labelClassName}>
                 First name
               </label>
               <input
@@ -119,20 +125,17 @@ export function ProfilePage() {
                 }}
                 aria-invalid={Boolean(errors.first_name)}
                 aria-describedby={errors.first_name ? 'profile-first-name-error' : undefined}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className={`mt-1.5 ${inputClassName}`}
               />
               {errors.first_name && (
-                <p id="profile-first-name-error" className="mt-1 text-xs font-medium text-red-600">
+                <p id="profile-first-name-error" className="mt-1 text-xs font-medium text-rose-300">
                   {errors.first_name}
                 </p>
               )}
             </div>
 
             <div>
-              <label
-                htmlFor="profile-last-name"
-                className="block text-sm font-medium text-slate-700"
-              >
+              <label htmlFor="profile-last-name" className={labelClassName}>
                 Last name
               </label>
               <input
@@ -150,25 +153,21 @@ export function ProfilePage() {
                 }}
                 aria-invalid={Boolean(errors.last_name)}
                 aria-describedby={errors.last_name ? 'profile-last-name-error' : undefined}
-                className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+                className={`mt-1.5 ${inputClassName}`}
               />
               {errors.last_name && (
-                <p id="profile-last-name-error" className="mt-1 text-xs font-medium text-red-600">
+                <p id="profile-last-name-error" className="mt-1 text-xs font-medium text-rose-300">
                   {errors.last_name}
                 </p>
               )}
             </div>
           </div>
 
-          <button
-            type="submit"
-            disabled={isSubmitting}
-            className="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-          >
+          <Button type="submit" disabled={isSubmitting}>
             {isSubmitting ? 'Saving...' : 'Save changes'}
-          </button>
+          </Button>
         </form>
-      </div>
+      </Card>
     </section>
   );
 }

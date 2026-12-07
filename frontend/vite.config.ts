@@ -12,8 +12,24 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       reporter: ['text', 'html'],
-      include: ['src/features/auth/**/*.{ts,tsx}', 'src/layouts/**/*.tsx', 'src/services/**/*.ts'],
-      exclude: ['src/features/auth/__tests__/**', '**/*.d.ts'],
+      include: [
+        'src/components/**/*.{ts,tsx}',
+        'src/features/assessments/**/*.{ts,tsx}',
+        'src/features/auth/**/*.{ts,tsx}',
+        'src/features/candidate/**/*.{ts,tsx}',
+        'src/features/landing/**/*.{ts,tsx}',
+        'src/hooks/**/*.ts',
+        'src/layouts/**/*.tsx',
+        'src/services/**/*.ts',
+      ],
+      exclude: [
+        'src/features/assessments/__tests__/**',
+        'src/features/auth/__tests__/**',
+        'src/features/candidate/__tests__/**',
+        'src/features/landing/__tests__/**',
+        'src/features/landing/components/SkillNetworkScene.tsx',
+        '**/*.d.ts',
+      ],
     },
   },
 });

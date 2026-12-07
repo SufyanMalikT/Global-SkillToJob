@@ -11,8 +11,8 @@ export function RoleRoute({ allowedRoles }: RoleRouteProps) {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-        <p className="text-sm font-medium text-slate-600" role="status">
+      <div className="flex min-h-screen items-center justify-center bg-canvas px-4">
+        <p className="text-sm font-medium text-ink-secondary" role="status">
           Checking permissions...
         </p>
       </div>

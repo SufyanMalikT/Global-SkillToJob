@@ -47,10 +47,11 @@ SkillToJob/
 
 ## Development Status
 
-**Current Phase:** Milestone 2 — Frontend Authentication & Testing Complete.
+**Current Phase:** Milestone 5 — Assessment Engine Complete.
 
-- Consolidated root `.gitignore`, `AGENTS.md`, and architecture/planning docs are in place.
+- Consolidated root `.gitignore`, `AGENTS.md` (with permanent Visual Design System & UI Standards), and architecture/planning docs are in place.
 - Backend Django project (`config/`) is connected to PostgreSQL and configured for DRF, SimpleJWT (with token rotation & blacklisting), and CORS.
-- `apps.accounts` implements the custom UUID/email `User` model (`CANDIDATE`, `EMPLOYER`, `ADMIN` roles) and `/api/v1/auth/` endpoints (`/register/`, `/login/`, `/refresh/`, `/logout/`, `/me/`).
-- Frontend React + TypeScript + Vite + Tailwind CSS workspace implements auth flows (`sessionStorage` tokens, single-retry refresh, protected & role-based routes, profile page, placeholder dashboards) and a Vitest + React Testing Library test suite.
-- **Not yet implemented:** Assessments, submissions, skill verification, Talent Passports, employer talent discovery, and job matching.
+- `apps.accounts` implements the custom UUID/email `User` model, `/api/v1/auth/` JWT endpoints, and `/api/v1/candidate/` + `/api/v1/skills/` CRUD endpoints with `IsCandidate` ownership enforcement.
+- `apps.assessments` implements admin assessment authoring (`/api/v1/admin/assessments/`), candidate discovery & timed attempts (`/api/v1/assessments/`, `/api/v1/attempts/`), strict answer-key stripping, and work-in-progress response saving.
+- Frontend React + TypeScript + Vite + Tailwind CSS v4 workspace features the unified midnight-navy & cyan/teal design system, public landing page with a lazy-loaded Three.js 3D skill network hero (plus WebGL/reduced-motion fallbacks), auth/profile/dashboard views, candidate assessment discovery/detail/attempt flows, admin assessment management, and Vitest + React Testing Library tests.
+- **Not yet implemented:** Final assessment submissions & evidence uploads, human/automated verification workflows, Talent Passports, employer talent discovery, job matching, and platform analytics.

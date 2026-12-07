@@ -1,34 +1,50 @@
 import { Link } from 'react-router-dom';
+import { Badge } from '../../../components/ui/Badge';
+import { Card } from '../../../components/ui/Card';
 import { useAuth } from '../useAuth';
 
 export function AdminDashboardPage() {
   const { user } = useAuth();
 
   return (
-    <section className="space-y-6">
-      <div className="rounded-xl border border-slate-200 bg-white p-6 shadow-xs">
-        <p className="text-xs font-semibold tracking-wider text-amber-700 uppercase">
-          Admin Workspace (M2 Placeholder)
+    <div className="space-y-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <p className="font-mono text-xs tracking-widest text-amber-300 uppercase">
+            Admin Workspace
+          </p>
+          <h1 className="mt-1 text-2xl font-bold tracking-tight text-ink-primary">
+            Welcome, {user?.first_name || 'Admin'} {user?.last_name}
+          </h1>
+        </div>
+        <Badge variant="accent">Assessment Engine Active</Badge>
+      </div>
+
+      <Card className="p-6">
+        <p className="text-sm leading-relaxed text-ink-secondary">
+          Authenticated as <span className="font-semibold text-ink-primary">{user?.email}</span>{' '}
+          with role <span className="font-semibold text-ink-primary">{user?.role}</span>.
         </p>
-        <h1 className="mt-2 text-2xl font-bold text-slate-900">
-          Welcome, {user?.first_name || 'Admin'} {user?.last_name}
-        </h1>
-        <p className="mt-2 text-sm text-slate-600">
-          Authenticated as <span className="font-medium text-slate-900">{user?.email}</span> with
-          role <span className="font-semibold text-slate-900">{user?.role}</span>.
+        <p className="mt-3 text-sm leading-relaxed text-ink-secondary">
+          Author structured skill assessments, add tasks and evaluation criteria, and publish
+          assessments for candidates. Platform verification oversight and analytics arrive in
+          upcoming milestones.
         </p>
-        <p className="mt-4 text-sm text-slate-600">
-          Platform verification oversight and analytics will be implemented in later milestones.
-        </p>
-        <div className="mt-5">
+        <div className="mt-5 flex flex-wrap gap-3">
+          <Link
+            to="/admin/assessments"
+            className="inline-flex rounded-[var(--radius-control)] bg-accent-primary px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-accent-bright"
+          >
+            Manage Assessments
+          </Link>
           <Link
             to="/profile"
-            className="inline-flex rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800"
+            className="inline-flex rounded-[var(--radius-control)] border border-line-subtle bg-elevated px-4 py-2 text-sm font-semibold text-ink-primary transition hover:border-line-strong"
           >
-            View profile
+            View account
           </Link>
         </div>
-      </div>
-    </section>
+      </Card>
+    </div>
   );
 }

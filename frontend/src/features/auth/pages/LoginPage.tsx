@@ -1,4 +1,6 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { BrandLogo } from '../../../components/common/BrandLogo';
+import { Card } from '../../../components/ui/Card';
 import { LoginForm } from '../components/LoginForm';
 import { getDashboardPathForRole } from '../roleRoutes';
 import type { LoginPayload } from '../types';
@@ -17,13 +19,19 @@ export function LoginPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-12">
-      <section className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <p className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
-          Global Skill-To-Job OS
+    <main className="bg-network-grid flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12">
+      <div className="mb-6">
+        <Link to="/" aria-label="Return to Global Skill-To-Job OS homepage">
+          <BrandLogo />
+        </Link>
+      </div>
+
+      <Card className="w-full max-w-md p-8">
+        <p className="font-mono text-xs font-medium tracking-widest text-accent-bright uppercase">
+          Account Access
         </p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-slate-900">Sign in</h1>
-        <p className="mt-1.5 text-sm text-slate-600">
+        <h1 className="mt-2 text-2xl font-bold tracking-tight text-ink-primary">Sign in</h1>
+        <p className="mt-1.5 text-sm text-ink-secondary">
           Access your Talent Passport or employer workspace.
         </p>
 
@@ -31,13 +39,16 @@ export function LoginPage() {
           <LoginForm onSubmit={handleLogin} />
         </div>
 
-        <p className="mt-6 text-center text-sm text-slate-600">
+        <p className="mt-6 text-center text-sm text-ink-secondary">
           New to Global Skill-To-Job OS?{' '}
-          <Link to="/register" className="font-semibold text-slate-900 underline-offset-2 hover:underline">
+          <Link
+            to="/register"
+            className="font-semibold text-accent-bright underline-offset-4 hover:underline"
+          >
             Create an account
           </Link>
         </p>
-      </section>
+      </Card>
     </main>
   );
 }

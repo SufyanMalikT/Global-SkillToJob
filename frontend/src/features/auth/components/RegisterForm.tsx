@@ -1,4 +1,6 @@
 import { useState, type FormEvent } from 'react';
+import { Button } from '../../../components/ui/Button';
+import { inputClassName, labelClassName } from '../../../components/ui/formStyles';
 import { AuthApiError } from '../authApi';
 import type { PublicRegistrationRole, RegisterPayload } from '../types';
 import {
@@ -86,14 +88,14 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
       {serverError && (
         <div
           role="alert"
-          className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-lg border border-status-danger/35 bg-status-danger/10 px-4 py-3 text-sm text-rose-200"
         >
           {serverError}
         </div>
       )}
 
       <fieldset className="space-y-2">
-        <legend className="text-sm font-medium text-slate-700">Account type</legend>
+        <legend className={labelClassName}>Account type</legend>
         <div className="grid grid-cols-2 gap-3">
           {(
             [
@@ -103,10 +105,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           ).map((option) => (
             <label
               key={option.value}
-              className={`flex cursor-pointer items-center gap-2 rounded-lg border px-3.5 py-2.5 text-sm font-medium transition ${
+              className={`flex cursor-pointer items-center gap-2 rounded-[var(--radius-control)] border px-3.5 py-2.5 text-sm font-medium transition ${
                 values.role === option.value
-                  ? 'border-slate-900 bg-slate-900/5 text-slate-900'
-                  : 'border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
+                  ? 'border-accent-bright bg-accent-primary/15 text-ink-primary'
+                  : 'border-line-subtle bg-canvas/70 text-ink-secondary hover:border-line-strong'
               }`}
             >
               <input
@@ -115,7 +117,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
                 value={option.value}
                 checked={values.role === option.value}
                 onChange={(e) => handleChange('role', e.target.value as PublicRegistrationRole)}
-                className="accent-slate-900"
+                className="accent-cyan-400"
               />
               <span>{option.label}</span>
             </label>
@@ -125,7 +127,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="register-first-name" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="register-first-name" className={labelClassName}>
             First name
           </label>
           <input
@@ -138,17 +140,17 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
             onChange={(e) => handleChange('first_name', e.target.value)}
             aria-invalid={Boolean(errors.first_name)}
             aria-describedby={errors.first_name ? 'register-first-name-error' : undefined}
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            className={`mt-1.5 ${inputClassName}`}
           />
           {errors.first_name && (
-            <p id="register-first-name-error" className="mt-1 text-xs font-medium text-red-600">
+            <p id="register-first-name-error" className="mt-1 text-xs font-medium text-rose-300">
               {errors.first_name}
             </p>
           )}
         </div>
 
         <div>
-          <label htmlFor="register-last-name" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="register-last-name" className={labelClassName}>
             Last name
           </label>
           <input
@@ -161,10 +163,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
             onChange={(e) => handleChange('last_name', e.target.value)}
             aria-invalid={Boolean(errors.last_name)}
             aria-describedby={errors.last_name ? 'register-last-name-error' : undefined}
-            className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+            className={`mt-1.5 ${inputClassName}`}
           />
           {errors.last_name && (
-            <p id="register-last-name-error" className="mt-1 text-xs font-medium text-red-600">
+            <p id="register-last-name-error" className="mt-1 text-xs font-medium text-rose-300">
               {errors.last_name}
             </p>
           )}
@@ -172,7 +174,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
       </div>
 
       <div>
-        <label htmlFor="register-email" className="block text-sm font-medium text-slate-700">
+        <label htmlFor="register-email" className={labelClassName}>
           Email address
         </label>
         <input
@@ -186,10 +188,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           onChange={(e) => handleChange('email', e.target.value)}
           aria-invalid={Boolean(errors.email)}
           aria-describedby={errors.email ? 'register-email-error' : undefined}
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          className={`mt-1.5 ${inputClassName}`}
         />
         {errors.email && (
-          <p id="register-email-error" className="mt-1 text-xs font-medium text-red-600">
+          <p id="register-email-error" className="mt-1 text-xs font-medium text-rose-300">
             {errors.email}
           </p>
         )}
@@ -197,14 +199,14 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
 
       <div>
         <div className="flex items-center justify-between">
-          <label htmlFor="register-password" className="block text-sm font-medium text-slate-700">
+          <label htmlFor="register-password" className={labelClassName}>
             Password
           </label>
           <button
             type="button"
             aria-pressed={showPassword}
             onClick={() => setShowPassword((prev) => !prev)}
-            className="text-xs font-medium text-slate-600 hover:text-slate-900"
+            className="text-xs font-medium text-accent-bright hover:text-ink-primary"
           >
             {showPassword ? 'Hide password' : 'Show password'}
           </button>
@@ -222,23 +224,20 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           aria-describedby={
             errors.password ? 'register-password-error' : 'register-password-help'
           }
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          className={`mt-1.5 ${inputClassName}`}
         />
-        <p id="register-password-help" className="mt-1 text-xs text-slate-500">
+        <p id="register-password-help" className="mt-1 text-xs text-ink-muted">
           Minimum 8 characters.
         </p>
         {errors.password && (
-          <p id="register-password-error" className="mt-1 text-xs font-medium text-red-600">
+          <p id="register-password-error" className="mt-1 text-xs font-medium text-rose-300">
             {errors.password}
           </p>
         )}
       </div>
 
       <div>
-        <label
-          htmlFor="register-confirm-password"
-          className="block text-sm font-medium text-slate-700"
-        >
+        <label htmlFor="register-confirm-password" className={labelClassName}>
           Confirm password
         </label>
         <input
@@ -251,25 +250,21 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           onChange={(e) => handleChange('confirmPassword', e.target.value)}
           aria-invalid={Boolean(errors.confirmPassword)}
           aria-describedby={errors.confirmPassword ? 'register-confirm-password-error' : undefined}
-          className="mt-1.5 block w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-xs focus:border-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/15"
+          className={`mt-1.5 ${inputClassName}`}
         />
         {errors.confirmPassword && (
           <p
             id="register-confirm-password-error"
-            className="mt-1 text-xs font-medium text-red-600"
+            className="mt-1 text-xs font-medium text-rose-300"
           >
             {errors.confirmPassword}
           </p>
         )}
       </div>
 
-      <button
-        type="submit"
-        disabled={isSubmitting}
-        className="w-full rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-60"
-      >
+      <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? 'Creating account...' : 'Create account'}
-      </button>
+      </Button>
     </form>
   );
 }

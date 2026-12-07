@@ -78,7 +78,7 @@ describe('Authentication integration flows', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'Str0ng!Pass99');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
-    expect(await screen.findByText('Candidate Workspace (M2 Placeholder)')).toBeInTheDocument();
+    expect(await screen.findByText('Candidate Workspace')).toBeInTheDocument();
     expect(getAccessToken()).toBe('cand-access');
     expect(getRefreshToken()).toBe('cand-refresh');
   });
@@ -105,7 +105,7 @@ describe('Authentication integration flows', () => {
     await user.type(screen.getByLabelText('Confirm password'), 'Str0ng!Pass99');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
 
-    expect(await screen.findByText('Employer Workspace (M2 Placeholder)')).toBeInTheDocument();
+    expect(await screen.findByText('Employer Workspace')).toBeInTheDocument();
   });
 
   it('logs in, navigates to profile, updates permitted fields, and logs out', async () => {
@@ -132,9 +132,9 @@ describe('Authentication integration flows', () => {
     await user.type(screen.getByLabelText('Password'), 'Str0ng!Pass99');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
-    expect(await screen.findByText('Candidate Workspace (M2 Placeholder)')).toBeInTheDocument();
+    expect(await screen.findByText('Candidate Workspace')).toBeInTheDocument();
 
-    await user.click(screen.getByRole('link', { name: 'Profile' }));
+    await user.click(screen.getByRole('link', { name: 'Account' }));
     expect(await screen.findByRole('heading', { name: 'Your Profile' })).toBeInTheDocument();
 
     const firstNameInput = screen.getByLabelText('First name');
@@ -147,7 +147,7 @@ describe('Authentication integration flows', () => {
 
     expect(await screen.findByRole('status')).toHaveTextContent('Profile updated successfully.');
 
-    await user.click(screen.getByRole('button', { name: 'Log out' }));
+    await user.click(screen.getAllByRole('button', { name: 'Log out' })[0]);
     expect(await screen.findByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
     expect(getAccessToken()).toBeNull();
     expect(getRefreshToken()).toBeNull();
@@ -174,7 +174,7 @@ describe('Authentication integration flows', () => {
 
     renderApp(['/candidate/dashboard']);
 
-    expect(await screen.findByText('Candidate Workspace (M2 Placeholder)')).toBeInTheDocument();
+    expect(await screen.findByText('Candidate Workspace')).toBeInTheDocument();
     expect(getAccessToken()).toBe('fresh-access');
     expect(getRefreshToken()).toBe('fresh-refresh');
   });
